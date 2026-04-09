@@ -1,0 +1,172 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 225 32% 96%;
+  --foreground: 228 28% 14%;
+  --muted: 225 24% 90%;
+  --muted-foreground: 228 12% 38%;
+  --border: 225 24% 82%;
+  --card: 0 0% 100%;
+  --primary: 41 66% 56%;
+  --secondary: 262 43% 63%;
+  --accent: 255 59% 62%;
+}
+
+.dark {
+  --background: 228 44% 6%;
+  --foreground: 216 38% 95%;
+  --muted: 228 28% 13%;
+  --muted-foreground: 221 16% 71%;
+  --border: 226 24% 18%;
+  --card: 229 30% 10%;
+  --primary: 41 67% 61%;
+  --secondary: 262 47% 55%;
+  --accent: 255 58% 60%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  body {
+    @apply bg-background font-body text-foreground antialiased;
+    background-image:
+      radial-gradient(circle at top left, rgba(115, 84, 182, 0.18), transparent 34%),
+      radial-gradient(circle at top right, rgba(215, 173, 88, 0.16), transparent 24%),
+      linear-gradient(180deg, rgba(3, 5, 15, 0.96), rgba(5, 6, 18, 1));
+    background-attachment: fixed;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .light body {
+    background-image:
+      radial-gradient(circle at top left, rgba(164, 136, 214, 0.16), transparent 34%),
+      radial-gradient(circle at top right, rgba(217, 178, 94, 0.12), transparent 24%),
+      linear-gradient(180deg, rgba(249, 247, 242, 1), rgba(238, 236, 230, 1));
+  }
+
+  a,
+  button,
+  [role="button"],
+  input,
+  textarea,
+  select {
+    @apply outline-none;
+  }
+
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+
+  ::selection {
+    background: rgba(214, 176, 92, 0.32);
+    color: hsl(var(--foreground));
+  }
+}
+
+@layer components {
+  .luxury-container {
+    @apply mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12;
+  }
+
+  .glass-panel {
+    @apply border border-white/10 bg-white/5 backdrop-blur-2xl;
+    box-shadow:
+      0 24px 80px rgba(7, 9, 22, 0.45),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  .gold-text {
+    @apply bg-gold-gradient bg-clip-text text-transparent;
+  }
+
+  .soft-border {
+    @apply border border-white/10;
+  }
+
+  .button-ripple {
+    @apply relative isolate overflow-hidden;
+  }
+
+  .button-ripple::after {
+    content: "";
+    position: absolute;
+    inset: auto;
+    width: 180px;
+    height: 180px;
+    left: 50%;
+    top: 50%;
+    border-radius: 9999px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.32), transparent 68%);
+    transform: translate(-50%, -50%) scale(0.2);
+    opacity: 0;
+    transition:
+      transform 0.6s ease,
+      opacity 0.6s ease;
+    pointer-events: none;
+  }
+
+  .button-ripple:hover::after {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+
+  .mask-fade-bottom {
+    mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+  }
+
+  .depth-grid {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+}
+
+.light .glass-panel {
+  border-color: rgba(15, 23, 42, 0.08);
+  background: rgba(255, 255, 255, 0.58);
+  box-shadow:
+    0 24px 80px rgba(41, 33, 19, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.light .soft-border {
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(8, 10, 24, 0.66);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(214, 176, 92, 0.7), rgba(96, 63, 144, 0.65));
+  border-radius: 999px;
+}
+
+@media (pointer: fine) {
+  html,
+  body {
+    cursor: none;
+  }
+}
